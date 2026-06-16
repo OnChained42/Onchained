@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>On.Chained — We Make Idle Assets Liquid</title>
+<meta name="description" content="On.Chained is the first real lending platform for real-world assets. We turn audited, idle collateral into working capital — risk isolated per loan, enforced in the real world.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --paper:#F2EDE4; --paper-deep:#EDE6D8; --card:#FBF9F4;
+    --ink:#1F1A16; --ink-muted:#4A423A;
+    --oxblood:#8B3A2F; --oxblood-hover:#7A3326; --oxblood-tint:#D99A8F;
+    --slate:#3A4A5A;
+    --rule:#C9BFAE; --rule-soft:#DBD3C4;
+    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+    --body:'Newsreader', Georgia, serif;
+    --fn:'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mx:clamp(20px, 6vw, 96px);
+    --maxw:1200px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--body);
+    font-size:17px; line-height:1.62;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    font-feature-settings:"liga" 1, "kern" 1; overflow-x:hidden;
+  }
+  ::selection{ background:var(--oxblood); color:var(--paper); }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 var(--mx); }
+
+  /* type atoms */
+  .eyebrow{ font-family:var(--fn); font-weight:600; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--oxblood); }
+  .label{ font-family:var(--fn); font-weight:600; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-muted); }
+  .folio{ font-family:var(--fn); font-weight:600; font-size:13px; letter-spacing:.14em; color:var(--oxblood); }
+  h1,h2,h3{ font-family:var(--serif); font-weight:300; letter-spacing:-.01em; line-height:1.08; }
+  .lede{ font-size:20px; line-height:1.55; color:var(--ink-muted); max-width:60ch; }
+  .dot{ color:var(--oxblood); }
+  a{ color:var(--oxblood); text-decoration:none; }
+  a:hover{ color:var(--oxblood-hover); }
+
+  /* masthead */
+  .masthead{ position:sticky; top:0; z-index:50; background:rgba(242,237,228,.86); backdrop-filter:saturate(140%) blur(6px); -webkit-backdrop-filter:saturate(140%) blur(6px); border-bottom:1px solid var(--rule); }
+  .masthead .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .wordmark{ font-family:var(--serif); font-weight:400; font-size:22px; letter-spacing:-.01em; color:var(--ink); }
+  .nav{ display:flex; gap:28px; }
+  .nav a{ font-family:var(--fn); font-weight:500; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-muted); }
+  .nav a:hover{ color:var(--oxblood); }
+  @media(max-width:720px){ .nav{ display:none; } }
+
+  /* section frame */
+  section{ padding:clamp(56px, 9vw, 104px) 0; position:relative; }
+  .tone{ background:var(--paper-deep); }
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:40px; }
+  .sec-head .folio{ flex:0 0 auto; }
+  .sec-head h2{ font-size:clamp(28px,4vw,40px); }
+
+  /* hero */
+  .hero{ padding-top:clamp(64px,10vw,120px); padding-bottom:clamp(48px,7vw,88px); overflow:hidden; }
+  .hero .wrap{ position:relative; z-index:2; }
+  .hero h1{ font-size:clamp(46px, 8.4vw, 96px); max-width:14ch; margin:22px 0 30px; }
+  .hero h1 em{ font-style:italic; color:var(--oxblood); }
+  .hero .lede{ max-width:56ch; }
+  .hero-arcs{ position:absolute; top:-12%; right:-8%; width:min(620px,58vw); height:auto; z-index:1; pointer-events:none; will-change:transform; }
+  @media(max-width:900px){ .hero-arcs{ opacity:.45; right:-30%; top:auto; bottom:-6%; } }
+
+  /* gap two-column */
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--rule); }
+  .two > div{ padding:32px 40px; }
+  .two > div:first-child{ border-right:1px solid var(--rule); padding-left:0; }
+  .two > div:last-child{ padding-right:0; }
+  .two h3{ font-size:24px; margin-bottom:12px; }
+  .two p{ color:var(--ink-muted); }
+  .resolve{ border-top:1px solid var(--rule); padding-top:32px; font-family:var(--serif); font-weight:300; font-size:clamp(22px,3vw,30px); line-height:1.3; max-width:40ch; }
+  @media(max-width:720px){
+    .two{ grid-template-columns:1fr; }
+    .two > div:first-child{ border-right:none; border-bottom:1px solid var(--rule); padding:0 0 28px; }
+    .two > div:last-child{ padding:28px 0 0; }
+  }
+
+  /* two-audience value */
+  .value{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .vcol{ background:var(--paper); padding:34px 34px 30px; }
+  .vcol .who{ font-family:var(--fn); font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--oxblood); }
+  .vcol h3{ font-size:26px; margin:12px 0 12px; }
+  .vcol .vlead{ font-size:17px; color:var(--ink-muted); margin-bottom:22px; max-width:42ch; }
+  .vlist{ list-style:none; }
+  .vlist li{ border-top:1px solid var(--rule-soft); padding:14px 0; font-size:16px; line-height:1.5; }
+  .vlist li:last-child{ padding-bottom:0; }
+  .vlist b{ font-family:var(--serif); font-weight:400; color:var(--ink); }
+  @media(max-width:760px){ .value{ grid-template-columns:1fr; } }
+
+  /* principle grid */
+  .principles{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .principle{ background:var(--paper-deep); padding:30px 30px 32px; }
+  .p-icon{ width:54px; height:54px; display:block; margin-bottom:16px; }
+  .p-icon [data-draw]{ fill:none; stroke:var(--ink); stroke-width:1.3; stroke-linecap:round; }
+  .p-icon .ox{ stroke:var(--oxblood); }
+  .principle .num{ font-family:var(--fn); font-weight:600; font-size:12px; letter-spacing:.14em; color:var(--oxblood); }
+  .principle h3{ font-size:21px; margin:8px 0 8px; }
+  .principle p{ font-size:16px; color:var(--ink-muted); line-height:1.55; }
+  @media(max-width:720px){ .principles{ grid-template-columns:1fr; } }
+
+  /* state machine sequence */
+  .states{ margin-top:48px; }
+  .states .label{ display:block; margin-bottom:18px; }
+  .seq{ display:flex; align-items:stretch; border-top:1px solid var(--ink); }
+  .state{ flex:1; padding:16px 10px 0; position:relative; text-align:left; }
+  .state::before{ content:''; position:absolute; top:-1px; left:0; width:1px; height:14px; background:var(--ink); }
+  .state:last-child::after{ content:''; position:absolute; top:-1px; right:0; width:1px; height:14px; background:var(--ink); }
+  .state .s-num{ font-family:var(--fn); font-weight:600; font-size:10px; letter-spacing:.12em; color:var(--ink-muted); }
+  .state .s-name{ font-family:var(--serif); font-size:clamp(14px,1.5vw,19px); font-weight:400; margin-top:4px; }
+  .state.term .s-name{ color:var(--oxblood); }
+  @media(max-width:720px){
+    .seq{ flex-wrap:wrap; border-top:none; }
+    .state{ flex:0 0 50%; border-top:1px solid var(--rule); padding:14px 0 0; }
+    .state::before,.state:last-child::after{ display:none; }
+  }
+
+  /* pillars */
+  .pillars{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .pillar{ background:var(--paper); padding:30px; }
+  .pillar .num{ font-family:var(--serif); font-weight:300; font-size:44px; line-height:1; color:var(--oxblood); }
+  .pillar h3{ font-size:20px; margin:14px 0 10px; }
+  .pillar p{ font-size:16px; color:var(--ink-muted); line-height:1.55; }
+  @media(max-width:760px){ .pillars{ grid-template-columns:1fr; } }
+
+  /* people */
+  .people{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .person{ background:var(--paper-deep); padding:30px; }
+  .person .p-name{ font-family:var(--serif); font-weight:300; font-size:26px; }
+  .person .p-role{ font-family:var(--fn); font-weight:600; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--oxblood); margin:10px 0 12px; }
+  .person .p-bio{ font-size:16px; color:var(--ink-muted); line-height:1.55; }
+  @media(max-width:720px){ .people{ grid-template-columns:1fr; } }
+
+  /* closing */
+  .closing{ background:var(--ink); color:var(--paper); overflow:hidden; }
+  .closing .wrap{ position:relative; z-index:2; }
+  .closing-bg{ position:absolute; right:-12%; top:-26%; width:min(720px,72vw); z-index:1; pointer-events:none; will-change:transform; }
+  .closing .eyebrow{ color:var(--oxblood-tint); }
+  .closing h2{ font-size:clamp(30px,5vw,56px); color:var(--paper); max-width:18ch; margin:20px 0 36px; }
+  .closing a{ color:var(--oxblood-tint); }
+  .closing a:hover{ color:var(--paper); }
+  .contact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; border-top:1px solid #3a332c; padding-top:28px; }
+  .contact-grid .k{ font-family:var(--fn); font-weight:600; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#9a8f80; margin-bottom:8px; }
+  .contact-grid .v{ font-size:16px; color:var(--paper); line-height:1.5; }
+  .closing-foot{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-top:48px; padding-top:22px; border-top:1px solid #3a332c; }
+  .closing-foot .wordmark{ color:var(--paper); }
+  .closing-foot .cap{ font-family:var(--fn); font-weight:500; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9a8f80; }
+  @media(max-width:720px){ .contact-grid{ grid-template-columns:1fr; gap:20px; } }
+
+  /* ---------- motion: reveal + draw ---------- */
+  .rise{ opacity:0; transform:translateY(16px); transition:opacity .6s ease-out, transform .6s ease-out; }
+  .rise.in{ opacity:1; transform:none; }
+
+  [data-draw]{ stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1s cubic-bezier(.33,0,.2,1); }
+  .in [data-draw]{ stroke-dashoffset:0; }
+  .cell,.node{ opacity:0; transform:scale(.3); transform-box:fill-box; transform-origin:center; transition:opacity .5s ease-out, transform .5s cubic-bezier(.33,0,.2,1); }
+  .in .cell,.in .node{ opacity:1; transform:none; }
+
+  @media(prefers-reduced-motion:reduce){
+    .rise,[data-draw],.cell,.node{ opacity:1 !important; transform:none !important; stroke-dashoffset:0 !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="wordmark">on<span class="dot">.</span>chained</div>
+    <nav class="nav">
+      <a href="#how">How it works</a>
+      <a href="#pillars">Model</a>
+      <a href="#people">People</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <svg class="hero-arcs draw" data-parallax="0.16" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke-width="1.25" fill="none">
+      <circle data-draw pathLength="1" cx="430" cy="300" r="120" stroke="#C9BFAE" style="transition-delay:.05s"/>
+      <circle data-draw pathLength="1" cx="430" cy="300" r="175" stroke="#C9BFAE" style="transition-delay:.15s"/>
+      <circle data-draw pathLength="1" cx="430" cy="300" r="232" stroke="#3A4A5A" stroke-opacity="0.5" style="transition-delay:.25s"/>
+      <circle data-draw pathLength="1" cx="430" cy="300" r="292" stroke="#8B3A2F" stroke-opacity="0.55" style="transition-delay:.35s"/>
+      <circle data-draw pathLength="1" cx="430" cy="300" r="356" stroke="#C9BFAE" stroke-opacity="0.7" style="transition-delay:.45s"/>
+    </g>
+    <circle class="cell" style="transition-delay:.6s" cx="430" cy="300" r="3.4" fill="#8B3A2F"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="eyebrow rise">The first real lending platform for real-world assets</div>
+    <h1 class="rise">We make idle assets <em>liquid.</em></h1>
+    <p class="lede rise">Audited copper, vaulted gold, certified inventory — valuable, documented, and doing nothing. On.Chained turns real-world collateral into working capital, without forcing a sale: risk isolated per loan, recovery enforced in the real world, no oracle-driven liquidation.</p>
+  </div>
+</section>
+
+<!-- ============ §01 THE GAP ============ -->
+<section class="tone" id="gap">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">§ 01</span>
+      <h2>Why this didn't exist</h2>
+    </div>
+    <div class="two rise">
+      <div>
+        <h3>Traditional finance</h3>
+        <p>Decades of discipline in underwriting and enforcing real-world credit. But execution is slow and fragmented, and good collateral sits trapped because no one sees the book in real time. Financing an audited metal position can take months, if it happens at all.</p>
+      </div>
+      <div>
+        <h3>On-chain lending</h3>
+        <p>Efficient, global, programmable — but built for assets that trade every second. It cannot price an illiquid commodity or enforce a claim in a vault. Forced onto real assets, it falls back on price oracles and liquidation cascades that simply do not hold.</p>
+      </div>
+    </div>
+    <p class="resolve rise">Real-world assets have been tokenised, traded, and held. Never properly lent against. On.Chained is the first platform built to change that.</p>
+  </div>
+</section>
+
+<!-- ============ §02 VALUE ============ -->
+<section id="value">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">§ 02</span>
+      <h2>What it means for you</h2>
+    </div>
+    <div class="value rise">
+      <div class="vcol">
+        <div class="who">If you hold the asset</div>
+        <h3>Liquidity without selling</h3>
+        <p class="vlead">Your collateral is audited, stored, and idle. Put it to work and keep the upside.</p>
+        <ul class="vlist">
+          <li><b>Keep ownership.</b> Draw working capital against the asset and retain full economic exposure to it.</li>
+          <li><b>Repeatable, not bespoke.</b> A standard onboarding process instead of slow, relationship-driven private credit.</li>
+          <li><b>Terms defined up front.</b> Loan-to-value, tenor, and recovery path set before any capital moves.</li>
+        </ul>
+      </div>
+      <div class="vcol">
+        <div class="who">If you provide the capital</div>
+        <h3>Yield backed by enforcement</h3>
+        <p class="vlead">Returns from real borrower interest against documented collateral — not recursive leverage or narrative yield.</p>
+        <ul class="vlist">
+          <li><b>Risk isolated per loan.</b> One bad deal stays one bad deal. No pool-wide cascade, no socialised loss.</li>
+          <li><b>Senior, conservatively secured.</b> Lending against audited assets at conservative LTV, with room to recover.</li>
+          <li><b>No oracle liquidations.</b> Stress starts a work-out, not a forced sale at the worst possible moment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §03 HOW IT WORKS ============ -->
+<section class="tone" id="how">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">§ 03</span>
+      <h2>How it works</h2>
+    </div>
+
+    <div class="principles">
+      <div class="principle rise">
+        <svg class="p-icon" viewBox="0 0 56 56" aria-hidden="true">
+          <circle data-draw pathLength="1" cx="28" cy="28" r="20"/>
+          <circle class="cell" style="transition-delay:.55s" cx="21" cy="24" r="3" fill="#1F1A16"/>
+          <circle class="cell" style="transition-delay:.7s" cx="34" cy="23" r="3" fill="#8B3A2F"/>
+          <circle class="cell" style="transition-delay:.85s" cx="29" cy="35" r="3" fill="#1F1A16"/>
+        </svg>
+        <span class="num">i</span>
+        <h3>Pooled capital, isolated risk</h3>
+        <p>Liquidity is pooled for efficiency. Every exposure is its own contract with its own lifecycle and loss profile. One problem deal never becomes a pool-wide event.</p>
+      </div>
+
+      <div class="principle rise">
+        <svg class="p-icon" viewBox="0 0 56 56" aria-hidden="true">
+          <path data-draw pathLength="1" d="M8 14 C18 14 22 30 30 36 C34 39 38 40 42 40"/>
+          <path class="ox" data-draw pathLength="1" style="transition-delay:.45s" d="M42 12 L42 46 M38 46 L50 46"/>
+        </svg>
+        <span class="num">ii</span>
+        <h3>Enforcement-first, not oracle-first</h3>
+        <p>We start from what can be claimed and enforced, by whom and on what timeline — not from a price feed. Default begins a work-out, not an instant auction.</p>
+      </div>
+
+      <div class="principle rise">
+        <svg class="p-icon" viewBox="0 0 56 56" aria-hidden="true">
+          <path data-draw pathLength="1" d="M9 28 H47"/>
+          <circle class="node" style="transition-delay:.45s" cx="9" cy="28" r="3.4" fill="#1F1A16"/>
+          <circle class="node" style="transition-delay:.6s" cx="22" cy="28" r="3.4" fill="#1F1A16"/>
+          <circle class="node" style="transition-delay:.75s" cx="35" cy="28" r="3.4" fill="#1F1A16"/>
+          <circle class="node" style="transition-delay:.9s" cx="47" cy="28" r="3.4" fill="#8B3A2F"/>
+        </svg>
+        <span class="num">iii</span>
+        <h3>Deterministic state machine</h3>
+        <p>Every loan runs as a defined lifecycle with auditable transitions. Humans decide; the system records each decision as a state you can replay from origination to settlement.</p>
+      </div>
+
+      <div class="principle rise">
+        <svg class="p-icon" viewBox="0 0 56 56" aria-hidden="true">
+          <path data-draw pathLength="1" d="M46 44 A24 24 0 0 0 22 20"/>
+          <path data-draw pathLength="1" style="transition-delay:.3s" d="M46 44 A16 16 0 0 0 30 28"/>
+          <path class="ox" data-draw pathLength="1" style="transition-delay:.6s" d="M46 44 A8 8 0 0 0 38 36"/>
+          <circle class="cell" style="transition-delay:.85s" cx="46" cy="44" r="2.8" fill="#8B3A2F"/>
+        </svg>
+        <span class="num">iv</span>
+        <h3>Real-time capital visibility</h3>
+        <p>A live view of when capital is committed, deployed, and expected to return, read from the state of every active contract rather than from a static term sheet.</p>
+      </div>
+    </div>
+
+    <div class="states rise">
+      <span class="label">The obligation lifecycle</span>
+      <div class="seq">
+        <div class="state"><div class="s-num">01</div><div class="s-name">Originated</div></div>
+        <div class="state"><div class="s-num">02</div><div class="s-name">Active</div></div>
+        <div class="state"><div class="s-num">03</div><div class="s-name">At-Risk</div></div>
+        <div class="state"><div class="s-num">04</div><div class="s-name">Defaulted</div></div>
+        <div class="state"><div class="s-num">05</div><div class="s-name">Enforcement</div></div>
+        <div class="state term"><div class="s-num">06</div><div class="s-name">Resolved</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §04 PILLARS ============ -->
+<section id="pillars">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">§ 04</span>
+      <h2>Three pillars, one architecture</h2>
+    </div>
+    <div class="pillars rise">
+      <div class="pillar">
+        <div class="num">I</div>
+        <h3>Own credit platform</h3>
+        <p>Senior secured lending against audited commodities and forward production, under the On.Chained brand. The proving ground and first performance data.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">II</div>
+        <h3>White-label rails</h3>
+        <p>The same machinery behind other brands — tokenisation platforms, stablecoin issuers, exchanges, custodians. Our engine, their distribution.</p>
+      </div>
+      <div class="pillar">
+        <div class="num">III</div>
+        <h3>Infrastructure licensing</h3>
+        <p>The architecture itself, licensed to insurance, banking, and capital markets. Long-term licence and maintenance economics with established institutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ §05 PEOPLE ============ -->
+<section class="tone" id="people">
+  <div class="wrap">
+    <div class="sec-head rise">
+      <span class="folio">§ 05</span>
+      <h2>The people</h2>
+    </div>
+    <div class="people rise">
+      <div class="person">
+        <div class="p-name">Marcel Madarevic</div>
+        <div class="p-role">Chief Executive Officer</div>
+        <div class="p-bio">Co-founder and architect of the On.Chained model. Connects asset owners, liquidity, and the institutions that build on the rails.</div>
+      </div>
+      <div class="person">
+        <div class="p-name">Ayoub El Moutanabbih</div>
+        <div class="p-role">Chief Technology Officer</div>
+        <div class="p-bio">Leads the execution engine, state machines, and integration layer — from prototype to production-grade infrastructure, and the team that ships it.</div>
+      </div>
+      <div class="person">
+        <div class="p-name">Michael Perschke</div>
+        <div class="p-role">Advisor · Real-World Assets &amp; Capital Markets</div>
+        <div class="p-bio">More than two decades in senior management across finance, commodities, and technology, with a strong network in commodity-backed transactions across Europe and the Middle East.</div>
+      </div>
+      <div class="person">
+        <div class="p-name">Sanjay Sharma</div>
+        <div class="p-role">Advisor · Arts &amp; Collectibles</div>
+        <div class="p-bio">Guides On.Chained's extension into fine art and collectibles as an institutional collateral class — provenance, authentication, custody, and enforceable value.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING / CONTACT ============ -->
+<section class="closing" id="contact">
+  <svg class="closing-bg draw" data-parallax="-0.12" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g stroke-width="1.25" fill="none">
+      <circle data-draw pathLength="1" cx="300" cy="300" r="120" stroke="#3a332c" style="transition-delay:.05s"/>
+      <circle data-draw pathLength="1" cx="300" cy="300" r="185" stroke="#3a332c" style="transition-delay:.18s"/>
+      <circle data-draw pathLength="1" cx="300" cy="300" r="252" stroke="#8B3A2F" stroke-opacity="0.5" style="transition-delay:.31s"/>
+      <circle data-draw pathLength="1" cx="300" cy="300" r="320" stroke="#3a332c" style="transition-delay:.44s"/>
+    </g>
+    <circle cx="300" cy="300" r="3.4" fill="#D99A8F"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="eyebrow rise">The next step</div>
+    <h2 class="rise">A thirty-minute conversation about where your assets fit.</h2>
+
+    <div class="contact-grid rise">
+      <div>
+        <div class="k">Correspondence</div>
+        <div class="v"><a href="mailto:hello@onchained.io">hello@onchained.io</a></div>
+      </div>
+      <div>
+        <div class="k">Network</div>
+        <div class="v"><a href="https://www.linkedin.com/company/onchainedio/" target="_blank" rel="noopener">linkedin.com/company/onchainedio</a></div>
+      </div>
+      <div>
+        <div class="k">Registered</div>
+        <div class="v">On.Chained Ltd · Kowloon, Hong Kong</div>
+      </div>
+    </div>
+
+    <div class="closing-foot">
+      <div class="wordmark">on<span class="dot">.</span>chained</div>
+      <div class="cap">Execution infrastructure for real-world credit · Hong Kong</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* progressive reveal + self-drawing icons (lazy, on enter viewport) */
+    var anim = document.querySelectorAll('.rise, .draw');
+    if('IntersectionObserver' in window && !reduce){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold:0.14, rootMargin:'0px 0px -8% 0px' });
+      anim.forEach(function(e){ io.observe(e); });
+    } else {
+      anim.forEach(function(e){ e.classList.add('in'); });
+    }
+
+    /* parallax (rAF-throttled, transform-only) */
+    if(!reduce){
+      var items = Array.prototype.map.call(document.querySelectorAll('[data-parallax]'), function(el){
+        return { el:el, speed:parseFloat(el.getAttribute('data-parallax')) };
+      });
+      var ticking = false;
+      function update(){
+        var vh = window.innerHeight;
+        items.forEach(function(it){
+          var r = it.el.getBoundingClientRect();
+          var center = r.top + r.height/2 - vh/2;
+          var y = (-center * it.speed).toFixed(1);
+          it.el.style.transform = 'translate3d(0,' + y + 'px,0)';
+        });
+        ticking = false;
+      }
+      function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive:true });
+      window.addEventListener('resize', onScroll);
+      update();
+    }
+  })();
+</script>
+
+</body>
+</html>
